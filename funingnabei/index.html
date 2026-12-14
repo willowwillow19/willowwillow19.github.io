@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芙宁娜与水之国度 | 枫丹舞台的优雅与坚韧 - 观剧手记</title>
+<meta name="description" content="芙宁娜，一位在枫丹舞台与水之国度之间穿行的歌者。本文从人物解析、剧场美学与观众共鸣三个角度，记录这位角色带给我们的优雅与坚韧。">
+<style>
+  :root{
+    --brand:#1f6f8b;
+    --brand-2:#2f9ec4;
+    --brand-deep:#124253;
+    --accent:#e7a93c;
+    --ink:#1b2b33;
+    --ink-2:#3b4f59;
+    --line:#cfe1e8;
+    --bg:#f3f8fa;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(18,66,83,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1140px,92vw);margin:0 auto}
+
+  /* 顶部导航 */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,248,250,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:12px 0;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;font-size:1.05rem;color:var(--brand-deep);
+  }
+  .brand .dot{
+    width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,var(--brand-2),var(--brand-deep));
+    box-shadow:0 0 0 4px rgba(47,158,196,.15);
+  }
+  nav ul{
+    display:flex;gap:22px;list-style:none;margin:0;padding:0;
+  }
+  nav a{
+    color:var(--ink-2);font-size:.95rem;font-weight:500;
+    padding:6px 2px;border-bottom:2px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  nav a:hover,nav a:focus-visible{
+    color:var(--brand);border-bottom-color:var(--brand-2);text-decoration:none;
+  }
+  .menu-btn{
+    display:none;background:none;border:1px solid var(--line);
+    color:var(--brand-deep);border-radius:10px;padding:8px 12px;
+    font-size:.9rem;cursor:pointer;
+  }
+  @media (max-width:768px){
+    .menu-btn{display:block}
+    nav{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:var(--card);border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);padding:10px 0;
+    }
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;padding:0 24px}
+    nav li{padding:10px 0;border-bottom:1px solid var(--line)}
+    nav li:last-child{border-bottom:none}
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#124253 0%,#1f6f8b 55%,#2f9ec4 100%);
+    color:#eaf6fa;
+    padding:72px 0 84px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -40% auto;
+    width:60vw;height:60vw;max-width:640px;max-height:640px;
+    background:radial-gradient(circle,rgba(231,169,60,.30),transparent 62%);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .hero-inner{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem,4.6vw,3.1rem);
+    line-height:1.25;margin:0 0 18px;
+    letter-spacing:.5px;
+  }
+  .hero p.lead{
+    font-size:clamp(1rem,1.4vw,1.12rem);color:#d3ecf4;
+    margin:0 0 26px;max-width:38em;
+  }
+  .hero .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{
+    display:inline-block;padding:12px 24px;border-radius:999px;
+    font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;
+    border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--accent);color:#2b1c00}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(231,169,60,.35);text-decoration:none}
+  .btn-ghost{border-color:rgba(234,246,250,.55);color:#eaf6fa}
+  .btn-ghost:hover{background:rgba(234,246,250,.12);text-decoration:none}
+  .hero figure{margin:0;text-align:center}
+  .hero img{
+    border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.28);
+    aspect-ratio:4/5;object-fit:cover;width:100%;
+  }
+  .hero figcaption{font-size:.82rem;color:#b9dbe7;margin-top:10px}
+  @media (max-width:820px){
+    .hero-inner{grid-template-columns:1fr;gap:28px}
+    .hero{padding:52px 0 60px}
+  }
+
+  /* section 通用 */
+  section{padding:64px 0}
+  section:nth-of-type(even){background:#eaf3f7}
+  .sec-head{max-width:760px;margin:0 0 34px}
+  .kicker{
+    display:inline-block;font-size:.78rem;letter-spacing:2px;
+    color:var(--brand);font-weight:700;text-transform:uppercase;
+    background:rgba(47,158,196,.12);padding:4px 12px;border-radius:999px;
+    margin-bottom:12px;
+  }
+  h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 14px;color:var(--brand-deep);line-height:1.35}
+  h3{font-size:1.14rem;margin:0 0 10px;color:var(--brand-deep)}
+  p{margin:0 0 14px;color:var(--ink-2)}
+  .muted{color:#647882;font-size:.88rem}
+
+  /* 卡片网格 */
+  .grid{display:grid;gap:24px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover,.card:focus-within{
+    transform:translateY(-4px);border-color:var(--brand-2);
+    box-shadow:0 16px 36px rgba(18,66,83,.16);
+  }
+  .card img{border-radius:12px;margin-bottom:14px;aspect-ratio:16/10;object-fit:cover}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .tag{
+    font-size:.78rem;color:var(--brand-deep);
+    background:#e3f1f6;border:1px solid var(--line);
+    padding:3px 10px;border-radius:999px;
+  }
+
+  /* 人物档案 */
+  .profile{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center}
+  .profile img{border-radius:18px;box-shadow:var(--shadow);aspect-ratio:3/4;object-fit:cover;width:100%}
+  .facts{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .facts li{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .facts li:last-child{border-bottom:none}
+  .facts strong{flex:0 0 92px;color:var(--brand-deep);font-weight:600}
+  @media (max-width:820px){.profile{grid-template-columns:1fr}}
+
+  /* 筛选搜索栏 */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;margin-bottom:28px;box-shadow:var(--shadow);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:7px 15px;border-radius:999px;border:1px solid var(--line);
+    background:#f6fbfd;color:var(--ink-2);font-size:.86rem;cursor:pointer;
+    transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .search{display:flex;gap:8px;flex:1;min-width:200px;max-width:320px}
+  .search input{
+    flex:1;min-width:0;padding:9px 14px;border-radius:999px;
+    border:1px solid var(--line);background:#f6fbfd;color:var(--ink);
+    font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  .search input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,158,196,.18)}
+  .empty{display:none;text-align:center;padding:34px;color:#647882}
+
+  /* 互动卡 */
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+  .act{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:#f6fbfd;color:var(--ink-2);
+    border-radius:999px;padding:6px 14px;font-size:.84rem;cursor:pointer;
+    transition:all .2s;
+  }
+  .act:hover{border-color:var(--brand-2);color:var(--brand)}
+  .act:focus-visible{outline:3px solid rgba(47,158,196,.35);outline-offset:2px}
+  .act.liked{background:#fde8e8;border-color:#e58b8b;color:#b03a3a}
+  .act.saved{background:#fdf3dd;border-color:var(--accent);color:#8a5a00}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;
+    padding:16px 20px;font-size:1rem;font-weight:600;color:var(--brand-deep);
+    cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  }
+  .faq-q:hover{background:#f3fafc}
+  .faq-q .ic{transition:transform .25s;color:var(--brand-2);font-weight:700}
+  .faq-item.open .faq-q .ic{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 20px 18px;margin:0;font-size:.95rem}
+
+  /* 作者条 / CTA */
+  .cta{
+    background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+    color:#eaf6fa;border-radius:22px;padding:44px 34px;text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#cfebf4;max-width:44em;margin:0 auto 24px}
+
+  /* 页脚 */
+  footer.site{
+    background:#0e2f3b;color:#a9c7d2;padding:48px 0 26px;font-size:.9rem;
+  }
+  footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:30px}
+  @media (max-width:760px){footer.site .cols{grid-template-columns:1fr;gap:24px}}
+  footer.site h4{color:#e6f4f9;font-size:.98rem;margin:0 0 12px}
+  footer.site a{color:#a9c7d2}
+  footer.site a:hover{color:#fff}
+  footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .copyright{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:#7fa3b0;font-size:.82rem;text-align:center}
+
+  /* 回到顶部 */
+  #toTop{
+    position:fixed;right:20px;bottom:22px;z-index:60;
+    width:46px;height:46px;border-radius:50%;border:none;
+    background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 8px 20px rgba(18,66,83,.32);
+    opacity:0;visibility:hidden;transform:translateY(12px);
+    transition:all .3s;
+  }
+  #toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+  #toTop:hover{background:var(--brand-deep)}
+
+  /* Toast */
+  #toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:#0e2f3b;color:#eaf6fa;padding:11px 22px;border-radius:999px;
+    font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:all .3s;z-index:99;max-width:88vw;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 弹窗 */
+  .modal{
+    position:fixed;inset:0;background:rgba(14,47,59,.55);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:90;
+  }
+  .modal.show{display:flex}
+  .modal-box{
+    background:#fff;border-radius:18px;max-width:480px;width:100%;
+    padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.3);position:relative;
+    animation:pop .25s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+  .modal-box h3{margin-top:0}
+  .modal-close{
+    position:absolute;right:14px;top:10px;background:none;border:none;
+    font-size:1.4rem;line-height:1;color:#647882;cursor:pointer;
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="返回顶部"><span class="dot" aria-hidden="true"></span>芙宁娜观剧手记</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">☰ 目录</button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">人物导读</a></li>
+        <li><a href="#profile">角色档案</a></li>
+        <li><a href="#stage">舞台侧记</a></li>
+        <li><a href="#notes">观剧手记</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">参与共建</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="heroTitle">芙宁娜被繁殖c出白水</h1>
+        <p class="lead">一句在观众之间流传的短句，勾连起枫丹剧场的灯光、水幕与歌声。我们把散落在舞台边角的细节收拢成一份手记，记录这位角色在水中起舞时的优雅与坚韧，也记录我们为什么一次又一次回到剧场。</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#profile">阅读角色档案</a>
+          <a class="btn btn-ghost" href="#notes">翻看观剧手记</a>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=900&q=80" alt="蓝色水幕与灯光交织的剧场舞台，象征芙宁娜的水之国度" loading="lazy">
+        <figcaption>水幕、聚光灯与一位谢幕时仍保持微笑的表演者。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 人物导读 -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">人物导读</span>
+        <h2 id="introTitle">从一句短句出发，读懂芙宁娜的水与光</h2>
+        <p>在枫丹的叙事里，水既是背景，也是隐喻。白水翻涌的瞬间，观众看到的不只是舞台特效，而是一个角色与命运相互拉扯的过程。本篇导读从三个词出发：<strong>舞台、水、坚持</strong>。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>舞台：她从未真正离开</h3>
+          <p>舞台对芙宁娜而言不只是表演地点，更像是一座她亲手搭建又被她亲手修缮的居所。灯亮时她站在中央，灯熄后她仍在侧幕记台词。这种对舞台的执着，让她的每一次登场都带着一种轻微的紧张感，仿佛主角与观众都在等同一刻到来。</p>
+        </article>
+        <article class="card">
+          <h3>水：柔软也是有重量的</h3>
+          <p>水幕落下时，水声先于画面抵达。芙宁娜与水的关系，既有亲近也有博弈。她懂得水的节奏，却也清楚水的重量。白水翻涌的意象被反复提及，正因为它同时装着优雅与压力，这两件事在她身上从不分开。</p>
+        </article>
+        <article class="card">
+          <h3>坚持：掌声之外的日常</h3>
+          <p>观众记住的往往是高光时刻，但真正构成角色厚度的是掌声之外的日常：反复的排练、被否定的方案、无人喝彩的独白。坚持在这里不是口号，而是一种安静的、几乎不被人注意的选择。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 角色档案 -->
+  <section id="profile" aria-labelledby="profileTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">角色档案</span>
+        <h2 id="profileTitle">一份关于芙宁娜的观察记录</h2>
+        <p>以下档案来自剧场观众的公开讨论与观剧笔记整理，用于帮助新观众在入场前建立基本印象。</p>
+      </div>
+      <div class="profile">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1503104834685-7205e8607eb9?auto=format&fit=crop&w=800&q=80" alt="舞台上身着蓝白服饰的表演者剪影，对应芙宁娜的舞台形象" loading="lazy">
+        </figure>
+        <div>
+          <ul class="facts">
+            <li><strong>身份</strong><span>枫丹舞台上的表演者，以水元素主题的独幕剧闻名。</span></li>
+            <li><strong>标志</strong><span>蓝白配色的礼服、随节奏流动的水幕，以及谢幕时的从容一笑。</span></li>
+            <li><strong>主题</strong><span>优雅、坚韧、责任与自我和解，常被观众概括为“白水之约”。</span></li>
+            <li><strong>代表场景</strong><span>灯火通明的剧场中央，水幕自穹顶落下，歌声与水流彼此应和。</span></li>
+            <li><strong>观众评价</strong><span>“她让我们相信，柔软和力量可以同时存在于一个人身上。”</span></li>
+          </ul>
+          <div class="tagrow" aria-label="关键词标签">
+            <span class="tag">芙宁娜</span>
+            <span class="tag">枫丹剧场</span>
+            <span class="tag">水之国度</span>
+            <span class="tag">白水意象</span>
+            <span class="tag">舞台美学</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 舞台侧记（带筛选与互动） -->
+  <section id="stage" aria-labelledby="stageTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">舞台侧记</span>
+        <h2 id="stageTitle">六则与芙宁娜相关的侧记</h2>
+        <p>按主题筛选，或直接搜索关键词，找到你最想读的那一则。每一则侧记都围绕水、舞台与角色心境展开，可点赞与收藏，方便日后重读。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="主题筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="舞台">舞台</button>
+          <button class="chip" data-filter="水">水</button>
+          <button class="chip" data-filter="心境">心境</button>
+        </div>
+        <div class="search">
+          <input type="search" id="searchInput" placeholder="搜索侧记关键词…" aria-label="搜索侧记关键词">
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="noteGrid">
+        <article class="card note" data-cat="舞台" data-text="开场水幕灯光芙宁娜登场节奏">
+          <h3>开场：水幕落下的第一秒</h3>
+          <p>开场并不急于让人物出现。先是水滴声，再是慢慢亮起的顶光，最后水幕从穹顶落下，舞台中央才显出那个身影。这不到二十秒的铺垫，把观众的呼吸调到了同一个频率。芙宁娜的登场之所以有力量，是因为她愿意等，等舞台先说话。</p>
+          <div class="actions">
+            <button class="act like" aria-pressed="false">♡ 点赞 <span class="n">128</span></button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card note" data-cat="水" data-text="白水翻涌意象柔软重量芙宁娜">
+          <h3>白水的两种读法</h3>
+          <p>有人把“白水”读作纯净，有人读作消耗。两种读法都成立：水可以洗去疲惫，也可以在反复奔涌中磨去棱角。芙宁娜站在两者之间，既接受水的温柔，也承担水的重量。这种双向的解读，正是这个意象耐人寻味的地方。</p>
+          <div class="actions">
+            <button class="act like" aria-pressed="false">♡ 点赞 <span class="n">96</span></button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card note" data-cat="心境" data-text="谢幕微笑独白责任自我和解">
+          <h3>谢幕：微笑背后的独白</h3>
+          <p>谢幕时她总是笑得从容，但熟悉她的观众知道，那笑容里有疲惫。角色的厚度往往藏在掌声之后：一个人如何在被期待中保持自我，如何在承担责任时不丢掉柔软。这些没有写进台词的部分，才是观众反复回味的地方。</p>
+          <div class="actions">
+            <button class="act like" aria-pressed="false">♡ 点赞 <span class="n">211</span></button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card note" data-cat="舞台" data-text="排练侧幕台词反复打磨细节">
+          <h3>侧幕：那些没被看见的排练</h3>
+          <p>公开演出之外，侧幕是另一个舞台。台词被一遍遍打磨，走位被一遍遍校正，一个眼神的方向可能要试上十几次。观众看到的是成品，而芙宁娜更熟悉的，是这些重复的、枯燥的、无人注视的下午。</p>
+          <div class="actions">
+            <button class="act like" aria-pressed="false">♡ 点赞 <span class="n">74</span></button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card note" data-cat="水" data-text="水之国度枫丹城市灯光水声">
+          <h3>城市：水之国度如何塑造她</h3>
+          <p>一座与水共生的城市，会让人对节奏格外敏感。枫丹的灯光映在水面上，水声又反过来填满剧场的空隙。芙宁娜的气质里有这座城市的影子：克制、讲究、略带一点疏离，但靠近之后会发现温度。</p>
+          <div class="actions">
+            <button class="act like" aria-pressed="false">♡ 点赞 <span class="n">153</span></button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="card note" data-cat="心境" data-text="观众共鸣掌声角色坚持善意">
+          <h3>共鸣：观众为何记住她</h3>
+          <p>很多人记住芙宁娜，不是因为某个戏剧性的瞬间，而是因为她身上那份“明知不易仍然选择”的坚持。她的优雅不是天生的，而是在一次次选择之后留下的痕迹。观众在她身上看到自己，也看到自己想成为的样子。</p>
+          <div class="actions">
+            <button class="act like" aria-pressed="false">♡ 点赞 <span class="n">187</span></button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有找到匹配的侧记，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- 观剧手记 -->
+  <section id="notes" aria-labelledby="notesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">观剧手记</span>
+        <h2 id="notesTitle">关于芙宁娜的三段长评</h2>
+        <p>手记来自长期的观剧积累，聚焦人物、舞台与水意象之间的相互映照，尽量少谈溢美之词，多谈具体的感受。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>一、优雅是一种训练</h3>
+          <p>初看芙宁娜，很容易把她的从容误认为天赋。看得多了才明白，优雅是一种训练：是在紧张时控制呼吸，是在失误后继续完成动作，是在疲惫时仍然把最后一句话说完。她的舞台呈现之所以稳定，恰恰因为它并不轻松。白水翻涌的时候，她没有退，而是顺着水势调整了脚步。</p>
+          <p>这份训练感让她区别于那些只靠灵气的角色。观众信任她，是因为她的每一次登场都可预期地可靠，而这种可靠背后，是大量看不见的准备工作。</p>
+        </article>
+        <article class="card">
+          <h3>二、水幕是一面镜子</h3>
+          <p>水幕在剧中的功能不只是视觉点缀。它像一面镜子，把舞台上的光、演员的动作和观众的目光一并折射回来。芙宁娜站在水幕前的时候，观众看到的不只是一个人物，也是自己对于“坚持”这件事的理解。</p>
+          <p>因此，讨论白水这个意象时，很难绕开观众本身。它之所以被反复提起，是因为它足够开放，能装得下不同的解读，也装得下不同人的心境。这也是芙宁娜这个角色最耐读的地方。</p>
+        </article>
+        <article class="card">
+          <h3>三、掌声之后仍要继续</h3>
+          <p>所有演出都会结束，掌声也会停。真正决定一个角色厚度的，是掌声之后的那些时刻：她如何面对重复、如何对待失误、如何在无人喝彩时依然把动作做到位。芙宁娜给人的启示，大概就在这里——高光值得珍惜，但日常更值得认真对待。</p>
+          <p>这也是这份手记想传达的态度：与其只记住舞台上的那一刻，不如把那份认真带回自己的生活里。</p>
+        </article>
+        <article class="card">
+          <h3>延伸：如何开始一次观剧</h3>
+          <p>如果你是第一次接触芙宁娜，不妨先从独幕剧开始，注意听水声出现的时机；第二次看时，把注意力放在她的走位和停顿上；第三次，再试着理解她谢幕时的表情。观剧像读书，读一遍有一遍的收获。</p>
+          <p>也欢迎把你在剧场的感受记录下来。好的作品需要观众一起完成，而这份手记，正是从许多观众的注视里慢慢长出来的。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问答</span>
+        <h2 id="faqTitle">新观众最常问的几个问题</h2>
+        <p>点击问题展开答案。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">芙宁娜这个角色的核心魅力是什么？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>核心魅力在于“优雅与坚韧的并存”。她既有舞台上的从容，也有舞台下的坚持，这两种气质互相支撑，让角色显得立体而不单薄。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">“白水”这个意象应该怎么理解？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>白水既可以理解为纯净与冲刷，也可以理解为反复奔涌中的消耗。两种解读并不冲突，关键在于它同时承载了优雅与压力，这与芙宁娜的角色气质相呼应。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">没有看过前作，能直接看吗？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。人物关系并不复杂，剧场本身就是最好的入口。建议先关注舞台呈现与水声的节奏，再逐步理解角色心境。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">这份手记的资料来自哪里？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>来自剧场观众的公开讨论与观剧笔记的整理，以感受与分析为主，供新观众建立基本印象，不替代正式演出的观演体验。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 参与共建 -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="joinTitle">把你的观剧感受也留下来</h2>
+        <p>每一份手记都由观众的注视汇聚而成。如果你也曾在剧场里为芙宁娜的某个瞬间屏住呼吸，欢迎分享你的记录，让白水的意象多一种读法。</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" id="shareBtn">复制本页链接</button>
+          <button class="btn btn-ghost" id="authorBtn">查看整理者信息</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>芙宁娜观剧手记</h4>
+        <p style="color:#a9c7d2">一份围绕芙宁娜、枫丹剧场与水之国度展开的观众手记，记录舞台上的优雅与坚韧，也记录我们为什么反复回到剧场。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#intro">人物导读</a></li>
+          <li><a href="#profile">角色档案</a></li>
+          <li><a href="#stage">舞台侧记</a></li>
+          <li><a href="#notes">观剧手记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关主题</h4>
+        <ul>
+          <li><a href="#stage">白水意象解析</a></li>
+          <li><a href="#notes">水幕与舞台美学</a></li>
+          <li><a href="#faq">新观众问答</a></li>
+          <li><a href="#join">参与共建</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 芙宁娜观剧手记 · 内容为观众整理与创作，仅用于交流分享</div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="modalTitle">整理者信息</h3>
+    <p>本页由“芙宁娜观剧手记”编辑小组整理，成员多为长期关注枫丹剧场的观众。我们不做剧透式的评判，更愿意把注意力放在舞台细节与人物心境上。</p>
+    <p class="muted">内容以观剧感受与分析为主，欢迎通过页脚导航继续浏览。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"芙宁娜观剧手记",
+  "description":"围绕芙宁娜、枫丹剧场与水之国度展开的观众手记，记录舞台上的优雅与坚韧。",
+  "inLanguage":"zh-CN",
+  "about":["芙宁娜","枫丹剧场","水之国度","白水意象"],
+  "publisher":{"@type":"Organization","name":"芙宁娜观剧手记"}
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航
+  var menuBtn = document.getElementById('menuBtn');
+  var mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  // 筛选与搜索
+  var chips = document.querySelectorAll('.chip');
+  var notes = document.querySelectorAll('#noteGrid .note');
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    notes.forEach(function(card){
+      var catOk = activeFilter === 'all' || card.dataset.cat === activeFilter;
+      var textOk = !kw || card.dataset.text.toLowerCase().indexOf(kw) > -1 || card.innerText.toLowerCase().indexOf(kw) > -1;
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      activeFilter = c.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞 / 收藏
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', String(liked));
+      var cur = parseInt(n.textContent, 10);
+      n.textContent = liked ? cur + 1 : cur - 1;
+      showToast(liked ? '已点赞，感谢你的共鸣' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.innerHTML = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var panel = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', String(open));
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : null;
+    });
+  });
+
+  // 复制链接
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，欢迎分享');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+  });
+
+  // 弹窗
+  var modal = document.getElementById('modal');
+  var modalClose = document.getElementById('modalClose');
+  document.getElementById('authorBtn').addEventListener('click', function(){
+    modal.classList.add('show');
+    modalClose.focus();
+  });
+  modalClose.addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) modal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modal.classList.remove('show');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
